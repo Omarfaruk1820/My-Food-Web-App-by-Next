@@ -6,7 +6,6 @@ const TodosPage = async () => {
     throw new error("faild to fetch todos");
   }
   const todosDatas = await res.json();
-  console.log("here show the", todosDatas);
 
   return (
     <div>
@@ -15,11 +14,10 @@ const TodosPage = async () => {
       </h1>
       {todosDatas.map((item) => (
         <div key={item.id}>
-         <div className="border border-green-400 ">
-               <h3 className="text-3xl">{item.id}</h3>
-          <h1 className="text-2xl">{item.title}</h1>
-         </div>
-
+          <div className="border border-green-400 ">
+            <h3 className="text-3xl">{item.id}</h3>
+            <h1 className="text-2xl">{item.title}</h1>
+          </div>
         </div>
       ))}
     </div>
